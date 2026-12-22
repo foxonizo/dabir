@@ -79,6 +79,15 @@ dabir
 ./src-tauri/target/release/dabir
 ```
 
+## Landing page
+
+`docs/index.html` — a minimal one-pager with real app screenshots
+(regenerated anytime with `node scripts/screenshot.mjs`, which needs the
+preview server running). To publish on GitHub: Settings → Pages →
+Source **GitHub Actions**, then push to `main` (the included
+`.github/workflows/pages.yml` deploys `docs/` automatically).
+Remember to replace the `YOUR_USERNAME/dabir` links in `docs/index.html`.
+
 ## Storage
 
 Tasks, lists, XP and streaks persist locally (zustand + localStorage in
