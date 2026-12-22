@@ -6,7 +6,9 @@ import { addDaysISO, formatDue, todayISO } from "../lib/dates";
 import { PRIORITY_COLORS } from "../lib/constants";
 import { useAppStore } from "../store/useAppStore";
 import { useSettings } from "../store/useSettingsStore";
+import { formatEstimate } from "../lib/estimate";
 import { Popover } from "./Popover";
+import { EstimatePicker } from "./EstimatePicker";
 
 /** Shared, self-contained chip menus for Due Date / Priority / List. */
 
@@ -39,7 +41,7 @@ export function DueChip({
       <Popover
         open={open}
         onClose={() => setOpen(false)}
-        className="top-full mt-1.5 start-0 w-[218px] p-2"
+        className="w-[218px] p-2"
       >
         {Array.from({ length: 7 }, (_, i) => addDaysISO(today, i)).map((iso, i) => (
           <button
@@ -108,7 +110,7 @@ export function PriorityChip({
       <Popover
         open={open}
         onClose={() => setOpen(false)}
-        className="top-full mt-1.5 start-0 w-[160px] p-1.5"
+        className="w-[160px] p-1.5"
       >
         {([0, 1, 2, 3] as Priority[]).map((p) => (
           <button
@@ -137,8 +139,6 @@ export function PriorityChip({
   );
 }
 
-const ESTIMATE_OPTIONS = [15, 30, 45, 60, 90, 120];
-
 export function EstimateChip({
   estimate,
   onPick,
@@ -147,6 +147,7 @@ export function EstimateChip({
   onPick: (minutes: number | null) => void;
 }) {
   const t = useT();
+  const lang = useSettings((s) => s.lang);
   const [open, setOpen] = useState(false);
 
   return (
@@ -161,42 +162,14 @@ export function EstimateChip({
         }`}
       >
         <Clock size={12} strokeWidth={2.2} />
-        {estimate !== null
-          ? t("estimateShort", { n: estimate })
-          : t("estimate")}
+        {estimate !== null ? formatEstimate(estimate, lang) : t("estimate")}
       </button>
       <Popover
         open={open}
         onClose={() => setOpen(false)}
-        className="top-full mt-1.5 start-0 w-[160px] p-1.5"
+        className="w-[224px] p-3"
       >
-        {ESTIMATE_OPTIONS.map((m) => (
-          <button
-            key={m}
-            type="button"
-            onClick={() => {
-              onPick(m);
-              setOpen(false);
-            }}
-            className={`flex w-full items-center rounded-lg px-2.5 py-1.5 text-[12.5px] transition-colors ${
-              estimate === m ? "bg-accent/10 text-accent" : "text-ink hover:bg-card-hover"
-            }`}
-          >
-            {t("estimateShort", { n: m })}
-          </button>
-        ))}
-        {estimate !== null && (
-          <button
-            type="button"
-            onClick={() => {
-              onPick(null);
-              setOpen(false);
-            }}
-            className="mt-1 w-full rounded-lg border-t border-hairline px-2.5 py-1.5 text-start text-[12px] text-ink-soft transition-colors hover:bg-card-hover"
-          >
-            {t("estimateClear")}
-          </button>
-        )}
+        <EstimatePicker value={estimate} onChange={onPick} />
       </Popover>
     </div>
   );
@@ -229,7 +202,7 @@ export function ListChip({
       <Popover
         open={open}
         onClose={() => setOpen(false)}
-        className="top-full mt-1.5 start-0 w-[200px] max-h-[240px] overflow-y-auto p-1.5"
+        className="w-[200px] max-h-[240px] overflow-y-auto p-1.5"
       >
         <button
           type="button"

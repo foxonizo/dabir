@@ -72,7 +72,7 @@ export function FocusPill() {
   const progress = 1 - remaining / TOTAL_SECONDS;
 
   return (
-    <div className="fixed bottom-4 end-4 z-30 flex items-center gap-2.5 rounded-full border border-hairline bg-card/90 py-1.5 ps-1.5 pe-2 shadow-lift backdrop-blur-xl">
+    <div className="fixed bottom-4 end-4 z-[70] flex items-center gap-2.5 rounded-full border border-hairline bg-card/90 py-1.5 ps-1.5 pe-2 shadow-lift backdrop-blur-xl">
       <ProgressRing progress={progress} size={30} stroke={3}>
         <span className="text-[8.5px] font-semibold tabular-nums text-ink-soft">{mm}</span>
       </ProgressRing>

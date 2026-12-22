@@ -1,4 +1,4 @@
-import { render, screen, cleanup } from "@testing-library/react";
+import { render, screen, cleanup, fireEvent } from "@testing-library/react";
 import { act } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -7,7 +7,7 @@ import App from "../src/App";
 import { detectDirection } from "../src/lib/bidi";
 import { renderInlineMd } from "../src/components/NoteBlocks";
 import { TaskRow } from "../src/components/TaskRow";
-import { __resetForTests } from "../src/store/useAppStore";
+import { __resetForTests, useAppStore } from "../src/store/useAppStore";
 import { useSettings } from "../src/store/useSettingsStore";
 import type { Task } from "../src/types";
 
@@ -84,6 +84,27 @@ describe("rendered text plumbing", () => {
     const title = screen.getByText(MIXED);
     expect(title).toHaveAttribute("dir", "auto");
     expect(title.className).toContain("bidi");
+  });
+
+  it("double-clicking a task row opens the detail drawer", () => {
+    const { container } = render(
+      <DragDropContext onDragEnd={() => undefined}>
+        <Droppable droppableId="test">
+          {(provided) => (
+            <div ref={provided.innerRef} {...provided.droppableProps}>
+              <TaskRow task={makeTask(MIXED)} index={0} />
+              {provided.placeholder}
+            </div>
+          )}
+        </Droppable>
+      </DragDropContext>,
+    );
+    const row = container.querySelector<HTMLElement>(
+      '[role="button"][aria-label]',
+    );
+    expect(row).not.toBeNull();
+    fireEvent.doubleClick(row!);
+    expect(useAppStore.getState().selectedTaskId).toBe("task-1");
   });
 
   it("renders inline markdown: bold, italic, code", () => {

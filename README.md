@@ -20,8 +20,10 @@ built with **Tauri v2 + React + TypeScript + Tailwind CSS v4**.
 - **Drag & drop** — reorder tasks in any view; drop a task onto a sidebar
   list to move it.
 - **Focus timer** — start/stop focus on any task, a quiet 25-minute
-  Pomodoro pill in the corner, and **time estimates** per task
-  (15–120 min presets).
+  Pomodoro pill in the corner (visible even with the task drawer open),
+  and **time estimates** adjustable by hours and minutes.
+- **Double-click any task** to open the full detail panel (notes,
+  subtasks, estimate, priority, list, focus and delete).
 - **Work log** — a day-by-day journal of completed tasks (with times and
   estimates) and finished focus sessions, recorded automatically.
 - **Reports** — one click in the Work Log turns a day, week, month or

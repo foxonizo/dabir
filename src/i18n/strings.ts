@@ -78,10 +78,12 @@ const en = {
   // Task row controls
   estimate: "Estimate",
   estimateClear: "No estimate",
-  estimateShort: "{n}m",
+  hours: "Hours",
+  minutes: "Minutes",
   start: "Start",
   stop: "Stop",
   delete: "Delete",
+  doubleClickHint: "Double-click for more options",
 
   // Reports
   report: "Report",
@@ -94,7 +96,6 @@ const en = {
   reportSessions: "Focus sessions",
   reportFocusTime: "Focus time",
   reportEstimate: "Estimated time",
-  reportTotalMinutes: "{n} min",
   reportDownload: "Download .md",
   reportCopy: "Copy",
   reportCopied: "Copied",
@@ -206,10 +207,12 @@ const fa: Dict = {
 
   estimate: "برآورد",
   estimateClear: "بدون برآورد",
-  estimateShort: "{n} دقیقه",
+  hours: "ساعت",
+  minutes: "دقیقه",
   start: "شروع",
   stop: "توقف",
   delete: "حذف",
+  doubleClickHint: "برای گزینه‌های بیشتر دوبار کلیک کنید",
 
   report: "گزارش",
   reportTitle: "گزارش کار",
@@ -221,7 +224,6 @@ const fa: Dict = {
   reportSessions: "جلسات تمرکز",
   reportFocusTime: "زمان تمرکز",
   reportEstimate: "برآورد زمان",
-  reportTotalMinutes: "{n} دقیقه",
   reportDownload: "دریافت فایل",
   reportCopy: "کپی",
   reportCopied: "کپی شد",

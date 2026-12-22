@@ -11,14 +11,14 @@ import {
 import type { Task } from "../types";
 import { useT } from "../i18n";
 import { formatDue, isOverdue, todayISO } from "../lib/dates";
+import { formatEstimate } from "../lib/estimate";
 import { PRIORITY_COLORS } from "../lib/constants";
 import { playPop } from "../lib/sound";
 import { selectListById, useAppStore } from "../store/useAppStore";
 import { useSettings } from "../store/useSettingsStore";
 import { Checkbox } from "./Checkbox";
+import { EstimatePicker } from "./EstimatePicker";
 import { Popover } from "./Popover";
-
-const ESTIMATE_OPTIONS = [15, 30, 45, 60, 90, 120];
 
 interface TaskRowProps {
   task: Task;
@@ -70,6 +70,7 @@ export function TaskRow({ task, index, showList = false, dimmed = false }: TaskR
           tabIndex={0}
           role="button"
           aria-label={task.title}
+          title={t("doubleClickHint")}
           onKeyDown={(e) => {
             if (e.target !== e.currentTarget) return;
             if (e.code === "Space") {
@@ -77,6 +78,14 @@ export function TaskRow({ task, index, showList = false, dimmed = false }: TaskR
               handleToggle();
             }
             if (e.key === "Enter") openDrawer();
+          }}
+          onDoubleClick={(e) => {
+            // Double-click anywhere on the task (not on a control) opens
+            // the full detail panel with notes, subtasks and all options.
+            if ((e.target as HTMLElement).closest("button, input, textarea, a")) {
+              return;
+            }
+            openDrawer();
           }}
           className={`group flex items-center gap-3 rounded-2xl border px-3 py-[11px] transition-colors ${
             snapshot.isDragging
@@ -158,51 +167,27 @@ export function TaskRow({ task, index, showList = false, dimmed = false }: TaskR
                 >
                   <Clock size={11} strokeWidth={2.2} />
                   {estimate !== null
-                    ? t("estimateShort", { n: estimate })
+                    ? formatEstimate(estimate, lang)
                     : t("estimate")}
                 </button>
                 <Popover
                   open={estimateOpen}
                   onClose={() => setEstimateOpen(false)}
-                  className="top-full mt-1 end-0 w-[150px] p-1.5"
+                  placement="down-end"
+                  className="w-[224px] p-3"
                 >
-                  {ESTIMATE_OPTIONS.map((m) => (
-                    <button
-                      key={m}
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        updateTask(task.id, { estimateMinutes: m });
-                        setEstimateOpen(false);
-                      }}
-                      className={`flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-[12.5px] transition-colors ${
-                        estimate === m
-                          ? "bg-accent/10 text-accent"
-                          : "text-ink hover:bg-card-hover"
-                      }`}
-                    >
-                      {t("estimateShort", { n: m })}
-                    </button>
-                  ))}
-                  {estimate !== null && (
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        updateTask(task.id, { estimateMinutes: null });
-                        setEstimateOpen(false);
-                      }}
-                      className="mt-1 w-full rounded-lg border-t border-hairline px-2.5 py-1.5 text-start text-[12px] text-ink-soft transition-colors hover:bg-card-hover"
-                    >
-                      {t("estimateClear")}
-                    </button>
-                  )}
+                  <EstimatePicker
+                    value={estimate}
+                    onChange={(minutes) => {
+                      updateTask(task.id, { estimateMinutes: minutes });
+                    }}
+                  />
                 </Popover>
               </div>
             ) : estimate !== null ? (
               <span className="flex items-center gap-1 text-[11px] font-medium text-ink-faint">
                 <Clock size={11} strokeWidth={2.2} />
-                {t("estimateShort", { n: estimate })}
+                {formatEstimate(estimate, lang)}
               </span>
             ) : null}
 

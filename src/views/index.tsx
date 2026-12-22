@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { FocusSession, ViewId } from "../types";
 import { useT } from "../i18n";
 import { dayHeading, todayISO } from "../lib/dates";
+import { formatEstimate } from "../lib/estimate";
 import {
   selectCompleted,
   selectInbox,
@@ -331,7 +332,7 @@ function LogView() {
                   {task.estimateMinutes ? (
                     <span className="flex shrink-0 items-center gap-1 text-[10.5px] font-medium text-ink-faint">
                       <Clock size={11} strokeWidth={2.2} />
-                      {t("estimateShort", { n: task.estimateMinutes })}
+                      {formatEstimate(task.estimateMinutes, lang)}
                     </span>
                   ) : null}
                   <button

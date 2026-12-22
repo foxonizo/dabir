@@ -215,14 +215,16 @@ export function Sidebar({ active, onNavigate }: SidebarProps) {
         <Popover
           open={statsOpen}
           onClose={() => setStatsOpen(false)}
-          className="bottom-full mb-2 start-2.5 w-[236px]"
+          placement="up-start"
+          className="w-[236px]"
         >
           <StatsPopover />
         </Popover>
         <Popover
           open={settingsOpen}
           onClose={() => setSettingsOpen(false)}
-          className="bottom-full mb-2 start-2.5 w-[236px]"
+          placement="up-start"
+          className="w-[236px]"
         >
           <SettingsPopover />
         </Popover>

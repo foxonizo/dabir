@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useT } from "../i18n";
 import { formatFullDate, todayISO } from "../lib/dates";
+import { formatEstimate } from "../lib/estimate";
 import {
   REPORT_PERIODS,
   buildReport,
@@ -104,12 +105,12 @@ export function ReportDialog({ onClose }: { onClose: () => void }) {
     },
     {
       icon: <Timer size={14} strokeWidth={2.1} className="text-ink-faint" />,
-      value: t("reportTotalMinutes", { n: report.totalFocusMinutes }),
+      value: formatEstimate(report.totalFocusMinutes, lang),
       label: t("reportFocusTime"),
     },
     {
       icon: <Clock size={14} strokeWidth={2.1} className="text-ink-faint" />,
-      value: t("reportTotalMinutes", { n: report.estimatedMinutes }),
+      value: formatEstimate(report.estimatedMinutes, lang),
       label: t("reportEstimate"),
     },
   ];
@@ -219,7 +220,7 @@ export function ReportDialog({ onClose }: { onClose: () => void }) {
                       </span>
                       {task.estimateMinutes ? (
                         <span className="shrink-0 text-[10.5px] tabular-nums text-ink-faint">
-                          {t("estimateShort", { n: task.estimateMinutes })}
+                          {formatEstimate(task.estimateMinutes, lang)}
                         </span>
                       ) : null}
                       <span className="w-[86px] shrink-0 text-end text-[10.5px] tabular-nums text-ink-faint">
@@ -256,7 +257,7 @@ export function ReportDialog({ onClose }: { onClose: () => void }) {
                         {session.taskTitle}
                       </span>
                       <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[10.5px] font-semibold text-accent">
-                        {t("reportTotalMinutes", { n: session.minutes })}
+                        {formatEstimate(session.minutes, lang)}
                       </span>
                       <span className="w-[86px] shrink-0 text-end text-[10.5px] tabular-nums text-ink-faint">
                         {formatFullDate(session.date, lang)}

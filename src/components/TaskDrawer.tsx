@@ -84,6 +84,7 @@ export function TaskDrawer({ task }: TaskDrawerProps) {
           <button
             type="button"
             onClick={() => setFocusTask(isFocusing ? null : task.id)}
+            aria-pressed={isFocusing}
             className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] font-medium transition-colors ${
               isFocusing
                 ? "border-accent/40 bg-accent/10 text-accent"
@@ -91,7 +92,7 @@ export function TaskDrawer({ task }: TaskDrawerProps) {
             }`}
           >
             <Timer size={12} strokeWidth={2.2} />
-            {t("focusStart")}
+            {isFocusing ? t("focusStop") : t("focusStart")}
           </button>
           <button
             type="button"
