@@ -47,12 +47,12 @@ npm install
 npm run dev      # vite dev server in a browser
 npm run tauri dev  # the full native window
 npm test         # vitest suite (dates, XP/streaks, CRUD, BiDi audit)
-npm run tauri build
+npm run tauri:build
 ```
 
 ## Install
 
-After `npm run tauri build`:
+After `npm run tauri:build`:
 
 **`.deb` package**
 
