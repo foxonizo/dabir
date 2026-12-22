@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { ViewId } from "../types";
+import type { FocusSession, ViewId } from "../types";
 import { useT } from "../i18n";
 import { dayHeading, todayISO } from "../lib/dates";
 import {
@@ -13,7 +13,14 @@ import {
 import { useSettings } from "../store/useSettingsStore";
 import { TaskList } from "../components/TaskList";
 import { EmptyState } from "../components/EmptyState";
-import { CalendarDays, CheckCircle2, Inbox as InboxIcon, Sun } from "lucide-react";
+import {
+  CalendarDays,
+  CheckCircle2,
+  Inbox as InboxIcon,
+  NotebookPen,
+  Sun,
+  Timer,
+} from "lucide-react";
 
 /** Everything the main pane shows below the capture bar. */
 export function ViewContent({ view }: { view: ViewId }) {
@@ -23,6 +30,7 @@ export function ViewContent({ view }: { view: ViewId }) {
   if (view === "inbox") return <InboxView />;
   if (view === "upcoming") return <UpcomingView tasks={tasks} />;
   if (view === "completed") return <CompletedView />;
+  if (view === "log") return <LogView />;
   return <ListView listId={view.slice("list:".length)} />;
 }
 
@@ -194,6 +202,129 @@ function ListView({ listId }: { listId: string }) {
           {showDone && <TaskList droppableId={`listdone:${listId}`} tasks={done} dimmed />}
         </>
       )}
+    </>
+  );
+}
+
+/* --------------------------------------------------------------------------- */
+
+interface LogDay {
+  tasks: ReturnType<typeof useAppStore.getState>["tasks"];
+  sessions: FocusSession[];
+}
+
+/**
+ * The Work Log — a calm, day-by-day journal of what was actually done:
+ * completed tasks (with their completion time) and finished focus
+ * sessions. The reason دبیر keeps running in the tray when the window
+ * is closed.
+ */
+function LogView() {
+  const t = useT();
+  const lang = useSettings((s) => s.lang);
+  const tasks = useAppStore((s) => s.tasks);
+  const focusSessions = useAppStore((s) => s.focusSessions);
+
+  const completed = tasks.filter((x) => x.completedAt);
+
+  if (completed.length === 0 && focusSessions.length === 0) {
+    return (
+      <EmptyState
+        icon={<NotebookPen size={20} strokeWidth={1.8} />}
+        title={t("emptyLogTitle")}
+        sub={t("emptyLogSub")}
+      />
+    );
+  }
+
+  const byDay = new Map<string, LogDay>();
+  for (const task of completed) {
+    const iso = task.completedAt!.slice(0, 10);
+    const day = byDay.get(iso) ?? { tasks: [], sessions: [] };
+    day.tasks.push(task);
+    byDay.set(iso, day);
+  }
+  for (const session of focusSessions) {
+    const day = byDay.get(session.date) ?? { tasks: [], sessions: [] };
+    day.sessions.push(session);
+    byDay.set(session.date, day);
+  }
+
+  const timeOf = (isoDateTime: string) => {
+    try {
+      return new Intl.DateTimeFormat(lang === "fa" ? "fa-IR" : "en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).format(new Date(isoDateTime));
+    } catch {
+      return "";
+    }
+  };
+
+  return (
+    <>
+      {[...byDay.entries()]
+        .sort((a, b) => (a[0] < b[0] ? 1 : -1))
+        .map(([iso, { tasks: dayTasks, sessions }]) => (
+          <section key={iso} className="mb-4">
+            <div className="flex items-baseline justify-between gap-3 px-3 pb-1.5 pt-3">
+              <h3 dir="auto" className="text-[12.5px] font-semibold text-ink">
+                {dayHeading(iso, lang)}
+              </h3>
+              <span className="text-[11px] font-medium text-ink-faint">
+                {dayTasks.length === 1
+                  ? t("logTasksOne")
+                  : t("logTasksN", { n: dayTasks.length })}
+                {" · "}
+                {sessions.length === 1
+                  ? t("logSessionsOne")
+                  : t("logSessionsN", { n: sessions.length })}
+              </span>
+            </div>
+
+            <div className="rounded-2xl border border-hairline bg-card px-2 py-1 shadow-soft">
+              {dayTasks.map((task) => (
+                <div
+                  key={task.id}
+                  className="flex items-center gap-3 border-b border-hairline px-2 py-2 last:border-b-0"
+                >
+                  <CheckCircle2
+                    size={14}
+                    strokeWidth={2.2}
+                    className="shrink-0 text-accent"
+                  />
+                  <span className="w-11 shrink-0 text-[11px] tabular-nums text-ink-faint">
+                    {timeOf(task.completedAt!)}
+                  </span>
+                  <span
+                    dir="auto"
+                    className="bidi min-w-0 flex-1 truncate text-[13px] font-medium text-ink"
+                  >
+                    {task.title}
+                  </span>
+                </div>
+              ))}
+              {sessions.map((session) => (
+                <div
+                  key={session.id}
+                  className="flex items-center gap-3 border-b border-hairline px-2 py-2 last:border-b-0"
+                >
+                  <Timer size={14} strokeWidth={2.2} className="shrink-0 text-accent" />
+                  <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[10.5px] font-semibold text-accent">
+                    {t("focusMinutes", { n: session.minutes })}
+                  </span>
+                  <span
+                    dir="auto"
+                    className="bidi min-w-0 flex-1 truncate text-[13px] text-ink-soft"
+                  >
+                    {session.taskTitle}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))}
     </>
   );
 }

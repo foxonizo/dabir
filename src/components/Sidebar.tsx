@@ -5,6 +5,7 @@ import {
   CalendarDays,
   CheckCircle2,
   Inbox as InboxIcon,
+  NotebookPen,
   Plus,
   Settings as SettingsIcon,
   Sparkles,
@@ -41,6 +42,7 @@ export function Sidebar({ active, onNavigate }: SidebarProps) {
   const tasks = useAppStore((s) => s.tasks);
   const lists = useAppStore((s) => s.lists);
   const completedByDay = useAppStore((s) => s.completedByDay);
+  const focusSessions = useAppStore((s) => s.focusSessions);
   const xp = useAppStore((s) => s.xp);
   const lang = useSettings((s) => s.lang);
 
@@ -64,6 +66,12 @@ export function Sidebar({ active, onNavigate }: SidebarProps) {
     { id: "inbox", label: t("inbox"), icon: InboxIcon, count: inbox.open.length },
     { id: "upcoming", label: t("upcoming"), icon: CalendarDays, count: upcomingCount },
     { id: "completed", label: t("completed"), icon: CheckCircle2, count: completed.length },
+    {
+      id: "log",
+      label: t("log"),
+      icon: NotebookPen,
+      count: completed.length + focusSessions.length,
+    },
   ];
 
   return (

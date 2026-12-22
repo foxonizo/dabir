@@ -1,17 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3F9BFF"/>
-      <stop offset="1" stop-color="#0055D8"/>
+      <stop offset="0" stop-color="#4DA2FF"/>
+      <stop offset="0.55" stop-color="#0E77F0"/>
+      <stop offset="1" stop-color="#004FC4"/>
     </linearGradient>
     <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
       <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect x="96" y="96" width="832" height="832" rx="192" fill="url(#bg)"/>
-  <rect x="96" y="96" width="832" height="416" rx="192" fill="url(#gloss)"/>
-  <path d="M300 540 L452 696 L724 356"
-        fill="none" stroke="#ffffff" stroke-width="86"
+
+  <!-- Squircle canvas -->
+  <rect x="0" y="0" width="1024" height="1024" rx="232" fill="url(#bg)"/>
+  <rect x="0" y="0" width="1024" height="1024" rx="232" fill="url(#glow)"/>
+
+  <!-- Scribe check: two nib tips meeting at a breather hole -->
+  <path d="M296 548 L462 706 L748 318"
+        fill="none" stroke="#ffffff" stroke-width="104"
         stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="462" cy="706" r="42" fill="#0E77F0"/>
+  <circle cx="462" cy="706" r="42" fill="url(#bg)"/>
+
+  <!-- Glassy top light -->
+  <rect x="0" y="0" width="1024" height="470" rx="232" fill="url(#gloss)"/>
+
+  <!-- Hairline inset for depth -->
+  <rect x="14" y="14" width="996" height="996" rx="220"
+        fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="4"/>
 </svg>

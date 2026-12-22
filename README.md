@@ -9,8 +9,8 @@ built with **Tauri v2 + React + TypeScript + Tailwind CSS v4**.
 ## Features
 
 - **Views** — Today (with gently highlighted overdue), Inbox, a rolling
-  7-day Upcoming, a rewarding Completed log, and custom lists
-  (emoji + color dot).
+  7-day Upcoming, a rewarding Completed log, the Work Log journal, and
+  custom lists (emoji + color dot).
 - **Smart capture** — one prominent bar; chips for **Date / Priority /
   List**; natural keywords (`today`, `tomorrow`, `امروز`, `فردا`) set the
   due date automatically. `Ctrl+Space` focuses it from anywhere.
@@ -20,6 +20,13 @@ built with **Tauri v2 + React + TypeScript + Tailwind CSS v4**.
 - **Drag & drop** — reorder tasks in any view; drop a task onto a sidebar
   list to move it.
 - **Focus timer** — a quiet 25-minute Pomodoro pill in the corner.
+- **Work log** — a day-by-day journal of completed tasks (with times) and
+  finished focus sessions, recorded automatically.
+- **Tray integration** — closing the window (×) keeps دبیر running in the
+  system tray so the work log and running focus sessions keep recording.
+  Click the tray icon to reopen; the tray menu offers Open, Quick add
+  task and Quit. Launching the app again just reveals the running
+  instance.
 - **Rewards** — springy checkbox, micro-confetti, optional pop/chime,
   an Apple-Watch-style daily progress ring, streaks and quiet XP levels
   ("Level 4 · Focused").

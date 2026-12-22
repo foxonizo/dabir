@@ -1,6 +1,14 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { List, NoteBlock, Priority, Subtask, Task, ViewId } from "../types";
+import type {
+  FocusSession,
+  List,
+  NoteBlock,
+  Priority,
+  Subtask,
+  Task,
+  ViewId,
+} from "../types";
 import { uid } from "../lib/id";
 import {
   computeStreak,
@@ -30,6 +38,8 @@ interface AppState {
   captureTick: number;
   /** Task attached to the running focus session, or null. */
   focusTaskId: string | null;
+  /** Finished Pomodoro sessions — the journal of the Work Log view. */
+  focusSessions: FocusSession[];
 
   addTask: (input: AddTaskInput) => Task;
   updateTask: (id: string, patch: Partial<Omit<Task, "id" | "xpAwarded">>) => void;
@@ -53,6 +63,8 @@ interface AppState {
   selectTask: (id: string | null) => void;
   triggerCapture: () => void;
   setFocusTask: (id: string | null) => void;
+  /** Record a finished focus session into the work log. */
+  logFocusSession: (session: FocusSession) => void;
   addXp: (n: number) => void;
 }
 
@@ -80,6 +92,7 @@ export const useAppStore = create<AppState>()(
       selectedTaskId: null,
       captureTick: 0,
       focusTaskId: null,
+      focusSessions: [],
 
       addTask: (input) => {
         const { tasks } = get();
@@ -251,6 +264,8 @@ export const useAppStore = create<AppState>()(
       triggerCapture: () =>
         set((s) => ({ captureTick: s.captureTick + 1 })),
       setFocusTask: (id) => set({ focusTaskId: id }),
+      logFocusSession: (session) =>
+        set((s) => ({ focusSessions: [...s.focusSessions, session] })),
       addXp: (n) => set((s) => ({ xp: Math.max(0, s.xp + n) })),
     }),
     {
@@ -260,6 +275,7 @@ export const useAppStore = create<AppState>()(
         lists: s.lists,
         xp: s.xp,
         completedByDay: s.completedByDay,
+        focusSessions: s.focusSessions,
       }),
     },
   ),
@@ -402,6 +418,7 @@ export function selectTasksForView(
   if (view === "upcoming")
     return selectUpcomingDays(state, today).flatMap((d) => d.tasks);
   if (view === "completed") return selectCompleted(state);
+  if (view === "log") return [];
   return selectListTasks(state, view.slice(5)).open;
 }
 
@@ -454,5 +471,6 @@ export function __resetForTests(): void {
     selectedTaskId: null,
     captureTick: 0,
     focusTaskId: null,
+    focusSessions: [],
   });
 }

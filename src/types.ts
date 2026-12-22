@@ -18,6 +18,16 @@ export interface Subtask {
   done: boolean;
 }
 
+/** A finished Pomodoro session — the heart of the work log. */
+export interface FocusSession {
+  id: string;
+  taskId: string;
+  taskTitle: string;
+  /** ISO date "YYYY-MM-DD" of the session's day. */
+  date: string;
+  minutes: number;
+}
+
 export interface Task {
   id: string;
   title: string;
@@ -51,6 +61,7 @@ export type ViewId =
   | "inbox"
   | "upcoming"
   | "completed"
+  | "log"
   | `list:${string}`;
 
 export type Lang = "en" | "fa";

@@ -200,6 +200,41 @@ describe("view selectors", () => {
   });
 });
 
+describe("work log (focus sessions)", () => {
+  it("records finished focus sessions and persists them", () => {
+    const s = useAppStore.getState();
+    const task = s.addTask({ title: "deep work" });
+    useAppStore.getState().logFocusSession({
+      id: "fs1",
+      taskId: task.id,
+      taskTitle: task.title,
+      date: TODAY,
+      minutes: 25,
+    });
+
+    const after = useAppStore.getState();
+    expect(after.focusSessions).toHaveLength(1);
+    expect(after.focusSessions[0]).toMatchObject({
+      taskId: task.id,
+      date: TODAY,
+      minutes: 25,
+    });
+
+    const raw = localStorage.getItem("kaar-app-v1");
+    expect(raw).toBeTruthy();
+    const parsed = JSON.parse(raw!) as {
+      state: { focusSessions: unknown[] };
+    };
+    expect(parsed.state.focusSessions).toHaveLength(1);
+  });
+
+  it("selectTasksForView returns no rows for the log view", () => {
+    const s = useAppStore.getState();
+    s.addTask({ title: "x" });
+    expect(selectTasksForView(useAppStore.getState(), "log", TODAY)).toEqual([]);
+  });
+});
+
 describe("persistence", () => {
   it("persists tasks, lists, XP and streak days to localStorage", () => {
     useAppStore.getState().addTask({ title: "persist me" });

@@ -14,6 +14,7 @@ const en = {
   inbox: "Inbox",
   upcoming: "Upcoming",
   completed: "Completed",
+  log: "Work Log",
   lists: "Lists",
 
   // Capture bar
@@ -71,6 +72,17 @@ const en = {
   focusResume: "Resume",
   focusStop: "Stop",
   focusDone: "Focus session complete",
+  focusSession: "Focus session",
+  focusMinutes: "{n}m focus",
+
+  // Work log
+  logSummary: "{tasks} tasks · {sessions} focus sessions",
+  logTasksOne: "1 task",
+  logTasksN: "{n} tasks",
+  logSessionsOne: "1 focus session",
+  logSessionsN: "{n} focus sessions",
+  emptyLogTitle: "Your work log is empty",
+  emptyLogSub: "Completed tasks and finished focus sessions appear here, day by day.",
 
   // Settings
   settings: "Settings",
@@ -112,6 +124,7 @@ const fa: Dict = {
   inbox: "صندوق ورودی",
   upcoming: "پیش رو",
   completed: "انجام‌شده",
+  log: "دفتر کار",
   lists: "فهرست‌ها",
 
   addTask: "افزودن کار…",
@@ -162,6 +175,16 @@ const fa: Dict = {
   focusResume: "ادامه",
   focusStop: "پایان",
   focusDone: "جلسه تمرکز تمام شد",
+  focusSession: "جلسه تمرکز",
+  focusMinutes: "تمرکز {n} دقیقه",
+
+  logSummary: "{tasks} · {sessions}",
+  logTasksOne: "۱ کار",
+  logTasksN: "{n} کار",
+  logSessionsOne: "۱ جلسه تمرکز",
+  logSessionsN: "{n} جلسه تمرکز",
+  emptyLogTitle: "دفتر کار خالی است",
+  emptyLogSub: "کارهای انجام‌شده و جلسات تمرکز، روزبه‌روز اینجا ثبت می‌شوند.",
 
   settings: "تنظیمات",
   appearance: "نمایش",

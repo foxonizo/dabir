@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Pause, Play, X } from "lucide-react";
 import { useT } from "../i18n";
 import { playChime } from "../lib/sound";
+import { todayISO } from "../lib/dates";
+import { uid } from "../lib/id";
 import { FOCUS_SESSION_XP } from "../lib/rewards";
 import { selectTaskById, useAppStore } from "../store/useAppStore";
 import { useSettings } from "../store/useSettingsStore";
@@ -43,10 +45,19 @@ export function FocusPill() {
     return () => window.clearInterval(timer);
   }, [focusTaskId, running]);
 
-  // Session finished — chime, award focus XP, dissolve. Kept in its own
-  // effect so it fires exactly once (updaters must stay pure).
+  // Session finished — log it, chime, award focus XP, dissolve. Kept in
+  // its own effect so it fires exactly once (updaters must stay pure).
   useEffect(() => {
     if (!focusTaskId || remaining > 0) return;
+    const s = useAppStore.getState();
+    const task = s.tasks.find((x) => x.id === focusTaskId);
+    s.logFocusSession({
+      id: uid(),
+      taskId: focusTaskId,
+      taskTitle: task?.title ?? "",
+      date: todayISO(),
+      minutes: Math.round(TOTAL_SECONDS / 60),
+    });
     if (soundOn) playChime();
     addXp(FOCUS_SESSION_XP);
     setFocusTask(null);

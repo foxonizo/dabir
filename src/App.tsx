@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { DragDropContext, type DropResult } from "@hello-pangea/dnd";
 import { AnimatePresence } from "framer-motion";
+import { listen } from "@tauri-apps/api/event";
 import type { ViewId } from "./types";
 import { useT } from "./i18n";
 import { todayISO } from "./lib/dates";
@@ -50,6 +51,19 @@ export default function App() {
   useEffect(() => {
     document.documentElement.style.setProperty("--accent", accent);
   }, [accent]);
+
+  /* Tray menu → "Quick add task": focus the capture bar (desktop only). */
+  useEffect(() => {
+    if (typeof window === "undefined" || !("__TAURI_INTERNALS__" in window)) {
+      return;
+    }
+    const p = listen("tray://quick-add", () => {
+      useAppStore.getState().triggerCapture();
+    });
+    return () => {
+      void p.then((unlisten) => unlisten());
+    };
+  }, []);
 
   /* Zero-friction keyboard shortcuts. */
   useEffect(() => {
