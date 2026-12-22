@@ -114,6 +114,7 @@ export default function App() {
     if (view === "inbox") return t("inbox");
     if (view === "upcoming") return t("upcoming");
     if (view === "completed") return t("completed");
+    if (view === "log") return t("log");
     return t("lists");
   })();
 

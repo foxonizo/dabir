@@ -5,7 +5,7 @@ import type { Lang } from "../types";
  * translation is a compile error, not a runtime surprise.
  */
 const en = {
-  appName: "دبیر",
+  appName: "Dabir",
   tagline: "Tasks & Todos",
 
   // Views
@@ -74,6 +74,32 @@ const en = {
   focusDone: "Focus session complete",
   focusSession: "Focus session",
   focusMinutes: "{n}m focus",
+
+  // Task row controls
+  estimate: "Estimate",
+  estimateClear: "No estimate",
+  estimateShort: "{n}m",
+  start: "Start",
+  stop: "Stop",
+  delete: "Delete",
+
+  // Reports
+  report: "Report",
+  reportTitle: "Work report",
+  reportDay: "Day",
+  reportWeek: "Week",
+  reportMonth: "Month",
+  reportYear: "Year",
+  reportCompleted: "Completed tasks",
+  reportSessions: "Focus sessions",
+  reportFocusTime: "Focus time",
+  reportEstimate: "Estimated time",
+  reportTotalMinutes: "{n} min",
+  reportDownload: "Download .md",
+  reportCopy: "Copy",
+  reportCopied: "Copied",
+  reportEmpty: "Nothing logged in this period.",
+  reportRange: "{from} → {to}",
 
   // Work log
   logSummary: "{tasks} tasks · {sessions} focus sessions",
@@ -177,6 +203,30 @@ const fa: Dict = {
   focusDone: "جلسه تمرکز تمام شد",
   focusSession: "جلسه تمرکز",
   focusMinutes: "تمرکز {n} دقیقه",
+
+  estimate: "برآورد",
+  estimateClear: "بدون برآورد",
+  estimateShort: "{n} دقیقه",
+  start: "شروع",
+  stop: "توقف",
+  delete: "حذف",
+
+  report: "گزارش",
+  reportTitle: "گزارش کار",
+  reportDay: "روز",
+  reportWeek: "هفته",
+  reportMonth: "ماه",
+  reportYear: "سال",
+  reportCompleted: "کارهای انجام‌شده",
+  reportSessions: "جلسات تمرکز",
+  reportFocusTime: "زمان تمرکز",
+  reportEstimate: "برآورد زمان",
+  reportTotalMinutes: "{n} دقیقه",
+  reportDownload: "دریافت فایل",
+  reportCopy: "کپی",
+  reportCopied: "کپی شد",
+  reportEmpty: "در این بازه چیزی ثبت نشده است.",
+  reportRange: "{from} تا {to}",
 
   logSummary: "{tasks} · {sessions}",
   logTasksOne: "۱ کار",

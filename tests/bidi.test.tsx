@@ -37,6 +37,7 @@ const makeTask = (title: string): Task => ({
   subtasks: [],
   notes: [],
   completedAt: null,
+  estimateMinutes: null,
   createdAt: "2026-12-01T00:00:00.000Z",
   order: 0,
   xpAwarded: 0,

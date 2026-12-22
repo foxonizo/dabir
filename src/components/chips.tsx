@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Calendar, Flag, FolderOpen } from "lucide-react";
+import { Calendar, Clock, Flag, FolderOpen } from "lucide-react";
 import type { Priority } from "../types";
 import { useT } from "../i18n";
 import { addDaysISO, formatDue, todayISO } from "../lib/dates";
@@ -132,6 +132,71 @@ export function PriorityChip({
             {labels[p]}
           </button>
         ))}
+      </Popover>
+    </div>
+  );
+}
+
+const ESTIMATE_OPTIONS = [15, 30, 45, 60, 90, 120];
+
+export function EstimateChip({
+  estimate,
+  onPick,
+}: {
+  estimate: number | null;
+  onPick: (minutes: number | null) => void;
+}) {
+  const t = useT();
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] font-medium transition-colors ${
+          estimate !== null
+            ? "border-accent/40 bg-accent/10 text-accent"
+            : "border-hairline text-ink-soft hover:border-hairline-strong hover:text-ink"
+        }`}
+      >
+        <Clock size={12} strokeWidth={2.2} />
+        {estimate !== null
+          ? t("estimateShort", { n: estimate })
+          : t("estimate")}
+      </button>
+      <Popover
+        open={open}
+        onClose={() => setOpen(false)}
+        className="top-full mt-1.5 start-0 w-[160px] p-1.5"
+      >
+        {ESTIMATE_OPTIONS.map((m) => (
+          <button
+            key={m}
+            type="button"
+            onClick={() => {
+              onPick(m);
+              setOpen(false);
+            }}
+            className={`flex w-full items-center rounded-lg px-2.5 py-1.5 text-[12.5px] transition-colors ${
+              estimate === m ? "bg-accent/10 text-accent" : "text-ink hover:bg-card-hover"
+            }`}
+          >
+            {t("estimateShort", { n: m })}
+          </button>
+        ))}
+        {estimate !== null && (
+          <button
+            type="button"
+            onClick={() => {
+              onPick(null);
+              setOpen(false);
+            }}
+            className="mt-1 w-full rounded-lg border-t border-hairline px-2.5 py-1.5 text-start text-[12px] text-ink-soft transition-colors hover:bg-card-hover"
+          >
+            {t("estimateClear")}
+          </button>
+        )}
       </Popover>
     </div>
   );

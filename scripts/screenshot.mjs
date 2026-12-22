@@ -28,6 +28,7 @@ const baseTask = (over) => ({
   subtasks: [],
   notes: [],
   completedAt: null,
+  estimateMinutes: null,
   createdAt: `${TODAY}T08:00:00.000Z`,
   xpAwarded: 0,
   ...over,
@@ -41,6 +42,7 @@ const demoState = {
       listId: "l1",
       due: TODAY,
       priority: 3,
+      estimateMinutes: 45,
       order: 0,
     }),
     baseTask({
@@ -49,6 +51,7 @@ const demoState = {
       listId: "l1",
       due: TODAY,
       priority: 2,
+      estimateMinutes: 60,
       order: 1,
       subtasks: [
         { id: "st1", title: "Outline", done: true },
@@ -61,6 +64,7 @@ const demoState = {
       listId: "inbox",
       due: YESTERDAY,
       priority: 2,
+      estimateMinutes: 15,
       order: 2,
     }),
     baseTask({
@@ -73,10 +77,11 @@ const demoState = {
     }),
     baseTask({
       id: "t5",
-      title: "Plan the چی‌تا launch review",
+      title: "برنامه‌ریزی جلسه‌ی بازبینی محصول",
       listId: "l2",
       due: TOMORROW,
       priority: 1,
+      estimateMinutes: 30,
       order: 4,
     }),
     baseTask({
@@ -85,6 +90,7 @@ const demoState = {
       listId: "l1",
       due: TODAY,
       priority: 3,
+      estimateMinutes: 60,
       order: 5,
       completedAt: `${TODAY}T10:12:00.000Z`,
       xpAwarded: 20,
@@ -95,6 +101,7 @@ const demoState = {
       listId: "l1",
       due: YESTERDAY,
       priority: 2,
+      estimateMinutes: 30,
       order: 6,
       completedAt: `${YESTERDAY}T18:40:00.000Z`,
       xpAwarded: 20,
@@ -225,6 +232,14 @@ try {
   });
   await sleep(900);
   await shot("worklog.png");
+
+  /* 3b — Report dialog open over the work log */
+  await Runtime.evaluate({
+    expression:
+      "[...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'Report')?.click()",
+  });
+  await sleep(800);
+  await shot("report.png");
 
   /* 4 — Today, dark, Persian (RTL) */
   await Runtime.evaluate({

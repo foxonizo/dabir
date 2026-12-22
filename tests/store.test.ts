@@ -228,6 +228,39 @@ describe("work log (focus sessions)", () => {
     expect(parsed.state.focusSessions).toHaveLength(1);
   });
 
+  it("deletes a single focus session without touching the rest", () => {
+    const s = useAppStore.getState();
+    const task = s.addTask({ title: "deep work" });
+    s.logFocusSession({ id: "fs1", taskId: task.id, taskTitle: task.title, date: TODAY, minutes: 25 });
+    s.logFocusSession({ id: "fs2", taskId: task.id, taskTitle: task.title, date: TODAY, minutes: 25 });
+    useAppStore.getState().deleteFocusSession("fs1");
+    const sessions = useAppStore.getState().focusSessions;
+    expect(sessions).toHaveLength(1);
+    expect(sessions[0].id).toBe("fs2");
+  });
+
+  it("stores and clears a task estimate", () => {
+    const s = useAppStore.getState();
+    const task = s.addTask({ title: "estimate me" });
+    expect(task.estimateMinutes).toBeNull();
+    s.updateTask(task.id, { estimateMinutes: 45 });
+    expect(useAppStore.getState().tasks[0].estimateMinutes).toBe(45);
+    s.updateTask(task.id, { estimateMinutes: null });
+    expect(useAppStore.getState().tasks[0].estimateMinutes).toBeNull();
+  });
+
+  it("switches the focused task on and off (start/stop)", () => {
+    const s = useAppStore.getState();
+    const a = s.addTask({ title: "a" });
+    const b = s.addTask({ title: "b" });
+    s.setFocusTask(a.id);
+    expect(useAppStore.getState().focusTaskId).toBe(a.id);
+    s.setFocusTask(b.id);
+    expect(useAppStore.getState().focusTaskId).toBe(b.id);
+    s.setFocusTask(null);
+    expect(useAppStore.getState().focusTaskId).toBeNull();
+  });
+
   it("selectTasksForView returns no rows for the log view", () => {
     const s = useAppStore.getState();
     s.addTask({ title: "x" });

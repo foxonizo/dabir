@@ -19,10 +19,17 @@ built with **Tauri v2 + React + TypeScript + Tailwind CSS v4**.
   `**bold**` `*italic**` `` `code` ``).
 - **Drag & drop** — reorder tasks in any view; drop a task onto a sidebar
   list to move it.
-- **Focus timer** — a quiet 25-minute Pomodoro pill in the corner.
-- **Work log** — a day-by-day journal of completed tasks (with times) and
-  finished focus sessions, recorded automatically.
-- **Tray integration** — closing the window (×) keeps دبیر running in the
+- **Focus timer** — start/stop focus on any task, a quiet 25-minute
+  Pomodoro pill in the corner, and **time estimates** per task
+  (15–120 min presets).
+- **Work log** — a day-by-day journal of completed tasks (with times and
+  estimates) and finished focus sessions, recorded automatically.
+- **Reports** — one click in the Work Log turns a day, week, month or
+  year into a summary with tasks, sessions and focus/estimate totals;
+  download it as Markdown or copy it.
+- **Deletable everywhere** — every task (any view), focus-session entry,
+  subtask, note block and custom list can be deleted.
+- **Tray integration** — closing the window (×) keeps Dabir running in the
   system tray so the work log and running focus sessions keep recording.
   Click the tray icon to reopen; the tray menu offers Open, Quick add
   task and Quit. Launching the app again just reveals the running

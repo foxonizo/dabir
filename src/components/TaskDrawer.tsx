@@ -7,7 +7,7 @@ import { formatFullDate } from "../lib/dates";
 import { playPop } from "../lib/sound";
 import { useAppStore } from "../store/useAppStore";
 import { useSettings } from "../store/useSettingsStore";
-import { DueChip, PriorityChip, ListChip } from "./chips";
+import { DueChip, EstimateChip, PriorityChip, ListChip } from "./chips";
 import { NoteBlocks } from "./NoteBlocks";
 
 /** A textarea that always fits its content. */
@@ -128,6 +128,10 @@ export function TaskDrawer({ task }: TaskDrawerProps) {
               onPick={(priority: Priority) => updateTask(task.id, { priority })}
             />
             <ListChip listId={task.listId} onPick={(listId) => updateTask(task.id, { listId })} />
+            <EstimateChip
+              estimate={task.estimateMinutes ?? null}
+              onPick={(estimateMinutes) => updateTask(task.id, { estimateMinutes })}
+            />
           </div>
 
           {/* Subtasks */}

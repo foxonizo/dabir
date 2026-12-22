@@ -3,11 +3,10 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>دبیر — Dabir · A calm, bilingual task manager for Linux</title>
-<meta name="description" content="دبیر — a calm, bilingual (English / فارسی) task manager for Linux. Notion-style notes, TickTick-style capture, offline-first." />
+<title>Dabir — A calm, bilingual task manager for Linux</title>
+<meta name="description" content="Dabir (دبیر) — a calm, bilingual (English / فارسی) task manager for Linux. Notion-style notes, TickTick-style capture, work log, reports, offline-first." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Crect width='1024' height='1024' rx='232' fill='%230E77F0'/%3E%3Cpath d='M296 548 L462 706 L748 318' fill='none' stroke='%23fff' stroke-width='104' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='462' cy='706' r='42' fill='%230E77F0'/%3E%3C/svg%3E" />
 <style>
-  /* دبیر landing — same design language as the app. */
   @font-face { font-family:"Sahel"; src:url("fonts/Sahel.woff2") format("woff2"); font-weight:400; font-display:swap; }
   @font-face { font-family:"Sahel"; src:url("fonts/Sahel-SemiBold.woff2") format("woff2"); font-weight:600; font-display:swap; }
   @font-face { font-family:"Sahel"; src:url("fonts/Sahel-Bold.woff2") format("woff2"); font-weight:700; font-display:swap; }
@@ -25,24 +24,25 @@
   }
 
   * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
   body { background:var(--canvas); color:var(--ink); font-family:var(--sans);
-    -webkit-font-smoothing:antialiased; line-height:1.5; }
-  .wrap { max-width:1020px; margin:0 auto; padding:0 24px; }
+    -webkit-font-smoothing:antialiased; line-height:1.55; }
+  .wrap { max-width:1040px; margin:0 auto; padding:0 24px; }
   a { color:inherit; text-decoration:none; }
+  .fa { font-family:var(--fa); }
 
+  /* Header */
   header { display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
-  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px; }
-  .brand svg { border-radius:22%; }
-  .brand .fa { font-family:var(--fa); }
-  .gh { font-size:13.5px; font-weight:600; color:var(--soft); }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; font-size:17px; letter-spacing:-.01em; }
+  .brand svg { border-radius:24%; }
+  .gh { font-size:13.5px; font-weight:600; color:var(--soft); transition:color .15s; }
   .gh:hover { color:var(--ink); }
 
-  .hero { text-align:center; padding:64px 0 40px; }
-  .hero h1 { font-size:clamp(44px,7vw,72px); letter-spacing:-.03em; line-height:1.05; }
-  .hero h1 .fa { font-family:var(--fa); }
-  .hero p { margin-top:14px; font-size:clamp(17px,2.2vw,21px); color:var(--soft); font-weight:500; }
-  .hero .fa-line { font-family:var(--fa); unicode-bidi:plaintext; }
-  .cta { margin-top:32px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  /* Hero */
+  .hero { text-align:center; padding:64px 0 8px; }
+  .hero h1 { font-size:clamp(48px,8vw,80px); letter-spacing:-.04em; line-height:1.02; }
+  .hero .sub { margin-top:14px; font-size:clamp(17px,2.2vw,21px); color:var(--soft); font-weight:500; }
+  .cta { margin-top:30px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
   .btn { display:inline-flex; align-items:center; gap:8px; padding:11px 22px; border-radius:999px;
     font-size:14.5px; font-weight:600; border:1px solid var(--hairline); transition:.15s; }
   .btn.primary { background:var(--accent); border-color:transparent; color:#fff; }
@@ -50,32 +50,34 @@
   .btn.ghost { background:var(--card); color:var(--ink); }
   .btn.ghost:hover { border-color:var(--accent); color:var(--accent); }
 
-  .shot { display:block; width:100%; border-radius:18px; border:1px solid var(--hairline);
-    box-shadow:var(--shadow); }
-  .feature { display:grid; grid-template-columns:5fr 7fr; gap:44px; align-items:center;
-    padding:56px 0; }
-  .feature:nth-child(even) .text { order:2; }
-  .feature h2 { font-size:clamp(24px,3vw,31px); letter-spacing:-.02em; }
-  .feature h2 .fa { font-family:var(--fa); }
-  .feature p { margin-top:10px; color:var(--soft); font-size:16px; max-width:34ch; }
-  .feature .fa-note { font-family:var(--fa); unicode-bidi:plaintext; }
-  @media (max-width:860px){ .feature { grid-template-columns:1fr; gap:22px; }
-    .feature:nth-child(even) .text { order:0; } }
+  /* Screenshots — always keep their natural 16:10 proportion. */
+  .shot { display:block; width:100%; height:auto; aspect-ratio:1440 / 900;
+    border-radius:18px; border:1px solid var(--hairline); box-shadow:var(--shadow); }
+  .hero-shot { margin:52px auto 0; max-width:1000px; }
 
-  .chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; padding:18px 0 64px; }
+  /* Feature rows */
+  .features { padding:8px 0 12px; }
+  .feature { display:grid; grid-template-columns:5fr 7fr; gap:48px; align-items:center; padding:56px 0; }
+  .feature.flip .text { order:2; }
+  .feature h2 { font-size:clamp(24px,3vw,31px); letter-spacing:-.02em; line-height:1.15; }
+  .feature p { margin-top:10px; color:var(--soft); font-size:16px; max-width:36ch; }
+  .feature code, .fa-note { font-family:var(--fa); unicode-bidi:plaintext; }
+  @media (max-width:860px){
+    .feature { grid-template-columns:1fr; gap:22px; }
+    .feature.flip .text { order:0; }
+  }
+
+  /* Chips + footer */
+  .chips { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; padding:20px 0 64px; }
   .chip { font-size:13px; font-weight:600; color:var(--soft); border:1px solid var(--hairline);
     background:var(--card); border-radius:999px; padding:7px 14px; }
-  .chip .fa { font-family:var(--fa); }
-
-  footer { border-top:1px solid var(--hairline); padding:26px 0 40px; display:flex;
-    justify-content:space-between; font-size:13px; color:var(--faint); }
-  footer .fa { font-family:var(--fa); }
+  footer { border-top:1px solid var(--hairline); padding:26px 0 42px; display:flex;
+    justify-content:space-between; gap:16px; flex-wrap:wrap; font-size:13px; color:var(--faint); }
 </style>
 </head>
 <body>
 
 <div class="wrap">
-
   <header>
     <a class="brand" href="#">
       <svg width="30" height="30" viewBox="0 0 1024 1024" aria-hidden>
@@ -84,70 +86,68 @@
               stroke-linecap="round" stroke-linejoin="round"/>
         <circle cx="462" cy="706" r="42" fill="#0E77F0"/>
       </svg>
-      <span class="fa">دبیر</span>
+      <span>Dabir</span>
     </a>
-    <!-- TODO: point at your repository -->
     <a class="gh" href="https://github.com/foxonizo/dabir">GitHub ↗</a>
   </header>
 
   <section class="hero">
-    <h1><span class="fa">دبیر</span></h1>
-    <p>A calm, bilingual task manager for Linux.</p>
-    <p class="fa-line" dir="auto" style="font-size:15px;margin-top:6px">مدیریتی آرام، دوزبانه و آفلاین برای کارهای روزانه‌ی شما.</p>
+    <h1>Dabir</h1>
+    <p class="sub">A calm, bilingual task manager for Linux.</p>
     <div class="cta">
-      <!-- TODO: point at your releases page -->
       <a class="btn primary" href="https://github.com/foxonizo/dabir/releases/latest">Download .deb</a>
       <a class="btn ghost" href="https://github.com/foxonizo/dabir">View source</a>
     </div>
+    <figure class="hero-shot">
+      <img class="shot" src="img/today-light.png" alt="Dabir Today view in light mode"
+           width="1440" height="900" decoding="async"/>
+    </figure>
   </section>
 
-  <section class="feature">
-    <div class="text">
-      <h2>Capture in one line.</h2>
-      <p>One bar, three chips. Dates in plain words — <span class="fa-note" dir="auto">«جلسه فردا»</span> — just work.</p>
-    </div>
-    <img class="shot" src="img/today-light.png" alt="دبیر Today view, light mode" width="1440" height="900"/>
-  </section>
+  <section class="features">
+    <article class="feature">
+      <div class="text">
+        <h2>More than a checkbox.</h2>
+        <p>Notion-style notes with headings, checklists and code. Subtasks, estimates and a quiet 25-minute focus timer.</p>
+      </div>
+      <img class="shot" src="img/drawer.png" alt="Task detail drawer with notes and subtasks"
+           width="1440" height="900" loading="lazy" decoding="async"/>
+    </article>
 
-  <section class="feature">
-    <div class="text">
-      <h2>Details that breathe.</h2>
-      <p>A slide-over with Notion-style blocks, subtasks and a quiet 25-minute focus timer.</p>
-    </div>
-    <img class="shot" src="img/drawer.png" alt="Task drawer with blocks and subtasks" width="1440" height="900"/>
-  </section>
+    <article class="feature flip">
+      <div class="text">
+        <h2><span class="fa">فارسی</span>, at home.</h2>
+        <p>Full RTL mirroring, bundled Sahel type, mixed-direction text that never breaks.</p>
+      </div>
+      <img class="shot" src="img/today-dark-rtl.png" alt="Dabir in Persian, dark mode, right-to-left"
+           width="1440" height="900" loading="lazy" decoding="async"/>
+    </article>
 
-  <section class="feature">
-    <div class="text">
-      <h2><span class="fa">فارسی</span>, done right.</h2>
-      <p>Full RTL mirroring, bundled Sahel type, and mixed-direction text that never breaks.</p>
-    </div>
-    <img class="shot" src="img/today-dark-rtl.png" alt="دبیر in Persian, dark mode, right-to-left" width="1440" height="900"/>
-  </section>
-
-  <section class="feature">
-    <div class="text">
-      <h2>Your work log.</h2>
-      <p>Every completion and focus session, journaled by day — still recording while the window is closed.</p>
-    </div>
-    <img class="shot" src="img/worklog.png" alt="Work log view" width="1440" height="900"/>
+    <article class="feature">
+      <div class="text">
+        <h2>Start. Estimate. Report.</h2>
+        <p>Start and stop any task, set an estimate, and every session lands in your work log. Turn a day, week, month or year into a report.</p>
+      </div>
+      <img class="shot" src="img/report.png" alt="Work report dialog over the work log"
+           width="1440" height="900" loading="lazy" decoding="async"/>
+    </article>
   </section>
 
   <div class="chips">
-    <span class="chip">100% offline</span>
-    <span class="chip">.deb · ~2 MB</span>
+    <span class="chip">Offline-first</span>
     <span class="chip">Light &amp; dark</span>
-    <span class="chip">XP &amp; streaks</span>
     <span class="chip">Tray-friendly</span>
+    <span class="chip">XP &amp; streaks</span>
+    <span class="chip">.deb · ~2 MB</span>
     <span class="chip">Tauri v2</span>
     <span class="chip">MIT</span>
   </div>
 
   <footer>
-    <span class="fa">دبیر · Dabir</span>
-    <span>MIT License</span>
+    <span>Dabir · <span class="fa">دبیر</span></span>
+    <span>MIT License · Built with Tauri v2 + React</span>
   </footer>
-
 </div>
+
 </body>
 </html>

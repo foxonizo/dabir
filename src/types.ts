@@ -40,6 +40,8 @@ export interface Task {
   notes: NoteBlock[];
   /** ISO datetime of completion, null while open. */
   completedAt: string | null;
+  /** Planned minutes for this task (estimate), or null when unset. */
+  estimateMinutes: number | null;
   createdAt: string;
   /** Manual sort order inside its list / view group. */
   order: number;

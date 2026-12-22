@@ -24,6 +24,7 @@ interface AddTaskInput {
   listId?: string;
   due?: string | null;
   priority?: Priority;
+  estimateMinutes?: number | null;
 }
 
 interface AppState {
@@ -65,6 +66,8 @@ interface AppState {
   setFocusTask: (id: string | null) => void;
   /** Record a finished focus session into the work log. */
   logFocusSession: (session: FocusSession) => void;
+  /** Remove a single focus session from the work log. */
+  deleteFocusSession: (id: string) => void;
   addXp: (n: number) => void;
 }
 
@@ -77,6 +80,7 @@ const makeTask = (input: AddTaskInput, order: number): Task => ({
   subtasks: [],
   notes: [],
   completedAt: null,
+  estimateMinutes: input.estimateMinutes ?? null,
   createdAt: nowISO(),
   order,
   xpAwarded: 0,
@@ -266,6 +270,10 @@ export const useAppStore = create<AppState>()(
       setFocusTask: (id) => set({ focusTaskId: id }),
       logFocusSession: (session) =>
         set((s) => ({ focusSessions: [...s.focusSessions, session] })),
+      deleteFocusSession: (id) =>
+        set((s) => ({
+          focusSessions: s.focusSessions.filter((fs) => fs.id !== id),
+        })),
       addXp: (n) => set((s) => ({ xp: Math.max(0, s.xp + n) })),
     }),
     {

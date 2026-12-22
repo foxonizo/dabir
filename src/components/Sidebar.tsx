@@ -10,6 +10,7 @@ import {
   Settings as SettingsIcon,
   Sparkles,
   Sun,
+  Trash2,
 } from "lucide-react";
 import type { List, ViewId } from "../types";
 import { useT } from "../i18n";
@@ -270,15 +271,24 @@ function SidebarListRow({
   taskCount: number;
   onNavigate: () => void;
 }) {
+  const t = useT();
+  const deleteList = useAppStore((s) => s.deleteList);
   return (
     <Droppable droppableId={`move-list:${list.id}`}>
       {(provided, snapshot) => (
-        <button
-          type="button"
+        <div
+          role="button"
+          tabIndex={0}
           ref={provided.innerRef}
           {...provided.droppableProps}
           onClick={onNavigate}
-          className={`relative flex w-full items-center gap-2.5 rounded-xl px-2.5 py-[7px] text-[13px] font-medium transition-colors ${
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.code === "Space") {
+              e.preventDefault();
+              onNavigate();
+            }
+          }}
+          className={`group relative flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-2.5 py-[7px] text-[13px] font-medium transition-colors ${
             snapshot.isDraggingOver
               ? "bg-accent/15 text-accent ring-1 ring-accent/40"
               : active
@@ -302,8 +312,20 @@ function SidebarListRow({
               {taskCount}
             </span>
           )}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              deleteList(list.id);
+            }}
+            title={t("deleteList")}
+            aria-label={t("deleteList")}
+            className="grid h-5 w-5 shrink-0 place-items-center rounded-md text-ink-faint opacity-0 transition-opacity hover:bg-danger/10 hover:text-danger group-hover:opacity-100 focus-visible:opacity-100"
+          >
+            <Trash2 size={11} strokeWidth={2.2} />
+          </button>
           {provided.placeholder}
-        </button>
+        </div>
       )}
     </Droppable>
   );

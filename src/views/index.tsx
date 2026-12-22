@@ -13,13 +13,17 @@ import {
 import { useSettings } from "../store/useSettingsStore";
 import { TaskList } from "../components/TaskList";
 import { EmptyState } from "../components/EmptyState";
+import { ReportDialog } from "../components/ReportDialog";
 import {
   CalendarDays,
   CheckCircle2,
+  Clock,
+  FileText,
   Inbox as InboxIcon,
   NotebookPen,
   Sun,
   Timer,
+  Trash2,
 } from "lucide-react";
 
 /** Everything the main pane shows below the capture bar. */
@@ -224,16 +228,36 @@ function LogView() {
   const lang = useSettings((s) => s.lang);
   const tasks = useAppStore((s) => s.tasks);
   const focusSessions = useAppStore((s) => s.focusSessions);
+  const deleteTask = useAppStore((s) => s.deleteTask);
+  const deleteFocusSession = useAppStore((s) => s.deleteFocusSession);
+  const [reportOpen, setReportOpen] = useState(false);
 
   const completed = tasks.filter((x) => x.completedAt);
 
+  const reportButton = (
+    <div className="flex justify-end px-3 pt-3">
+      <button
+        type="button"
+        onClick={() => setReportOpen(true)}
+        className="flex items-center gap-1.5 rounded-full border border-hairline bg-card px-3 py-1.5 text-[12px] font-semibold text-ink-soft transition-colors hover:border-accent hover:text-accent"
+      >
+        <FileText size={13} strokeWidth={2.2} />
+        {t("report")}
+      </button>
+    </div>
+  );
+
   if (completed.length === 0 && focusSessions.length === 0) {
     return (
-      <EmptyState
-        icon={<NotebookPen size={20} strokeWidth={1.8} />}
-        title={t("emptyLogTitle")}
-        sub={t("emptyLogSub")}
-      />
+      <>
+        {reportButton}
+        <EmptyState
+          icon={<NotebookPen size={20} strokeWidth={1.8} />}
+          title={t("emptyLogTitle")}
+          sub={t("emptyLogSub")}
+        />
+        {reportOpen && <ReportDialog onClose={() => setReportOpen(false)} />}
+      </>
     );
   }
 
@@ -264,6 +288,7 @@ function LogView() {
 
   return (
     <>
+      {reportButton}
       {[...byDay.entries()]
         .sort((a, b) => (a[0] < b[0] ? 1 : -1))
         .map(([iso, { tasks: dayTasks, sessions }]) => (
@@ -287,7 +312,7 @@ function LogView() {
               {dayTasks.map((task) => (
                 <div
                   key={task.id}
-                  className="flex items-center gap-3 border-b border-hairline px-2 py-2 last:border-b-0"
+                  className="group flex items-center gap-3 border-b border-hairline px-2 py-2 last:border-b-0"
                 >
                   <CheckCircle2
                     size={14}
@@ -303,12 +328,27 @@ function LogView() {
                   >
                     {task.title}
                   </span>
+                  {task.estimateMinutes ? (
+                    <span className="flex shrink-0 items-center gap-1 text-[10.5px] font-medium text-ink-faint">
+                      <Clock size={11} strokeWidth={2.2} />
+                      {t("estimateShort", { n: task.estimateMinutes })}
+                    </span>
+                  ) : null}
+                  <button
+                    type="button"
+                    onClick={() => deleteTask(task.id)}
+                    title={t("deleteTask")}
+                    aria-label={t("deleteTask")}
+                    className="grid h-6 w-6 shrink-0 place-items-center rounded-lg text-ink-faint transition-colors hover:bg-danger/10 hover:text-danger"
+                  >
+                    <Trash2 size={12} strokeWidth={2.2} />
+                  </button>
                 </div>
               ))}
               {sessions.map((session) => (
                 <div
                   key={session.id}
-                  className="flex items-center gap-3 border-b border-hairline px-2 py-2 last:border-b-0"
+                  className="group flex items-center gap-3 border-b border-hairline px-2 py-2 last:border-b-0"
                 >
                   <Timer size={14} strokeWidth={2.2} className="shrink-0 text-accent" />
                   <span className="shrink-0 rounded-full bg-accent/10 px-2 py-0.5 text-[10.5px] font-semibold text-accent">
@@ -320,11 +360,21 @@ function LogView() {
                   >
                     {session.taskTitle}
                   </span>
+                  <button
+                    type="button"
+                    onClick={() => deleteFocusSession(session.id)}
+                    title={t("delete")}
+                    aria-label={t("delete")}
+                    className="grid h-6 w-6 shrink-0 place-items-center rounded-lg text-ink-faint transition-colors hover:bg-danger/10 hover:text-danger"
+                  >
+                    <Trash2 size={12} strokeWidth={2.2} />
+                  </button>
                 </div>
               ))}
             </div>
           </section>
         ))}
+      {reportOpen && <ReportDialog onClose={() => setReportOpen(false)} />}
     </>
   );
 }
