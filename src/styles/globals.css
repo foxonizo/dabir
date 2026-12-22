@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* Class-based dark mode (we toggle `dark` on <html>). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+ * Design tokens — Apple-inspired light & dark canvases.
+ * Light: warm off-white canvas, pure white cards.
+ * Dark:  deep charcoal canvas, elevated #1C1C1F cards.
+ * ------------------------------------------------------------------------- */
+@theme {
+  --font-sans:
+    "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", "Sahel",
+    Tahoma, sans-serif;
+
+  --color-canvas: #fafafa;
+  --color-card: #ffffff;
+  --color-card-hover: #f2f2f4;
+  --color-ink: #1d1d1f;
+  --color-ink-soft: #6e6e73;
+  --color-ink-faint: #aeaeb2;
+  --color-hairline: rgba(128, 128, 128, 0.15);
+  --color-hairline-strong: rgba(128, 128, 128, 0.28);
+  --color-accent: var(--accent, #007aff);
+  --color-danger: #ff3b30;
+
+  --shadow-soft:
+    0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 30px rgba(0, 0, 0, 0.07);
+  --shadow-lift:
+    0 2px 6px rgba(0, 0, 0, 0.06), 0 16px 44px rgba(0, 0, 0, 0.12);
+}
+
+.dark {
+  --color-canvas: #141416;
+  --color-card: #1c1c1f;
+  --color-card-hover: #232327;
+  --color-ink: #f5f5f7;
+  --color-ink-soft: #98989d;
+  --color-ink-faint: #636366;
+  --color-hairline: rgba(255, 255, 255, 0.1);
+  --color-hairline-strong: rgba(255, 255, 255, 0.18);
+}
+
+/* ---------------------------------------------------------------------------
+ * Sahel (Persian) — bundled locally, fully offline.
+ * Latin glyphs resolve to Inter Variable first; Persian glyphs (absent from
+ * Inter) fall through to Sahel automatically.
+ * ------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Sahel";
+  src: url("/fonts/Sahel.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sahel";
+  src: url("/fonts/Sahel-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sahel";
+  src: url("/fonts/Sahel-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ---------------------------------------------------------------------------
+ * Base
+ * ------------------------------------------------------------------------- */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+  user-select: none;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent, #007aff) 24%, transparent);
+}
+
+/* ---------------------------------------------------------------------------
+ * BiDi foundation — every user-generated string renders in its own direction.
+ * Combined with dir="auto" in the DOM, mixed Persian/English sentences keep
+ * their exact visual order: punctuation, brackets and checkboxes included.
+ * ------------------------------------------------------------------------- */
+.bidi {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+input,
+textarea {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+/* Inputs and note areas are where users write — allow selecting their text. */
+input,
+textarea,
+.bidi {
+  user-select: text;
+}
+
+/* ---------------------------------------------------------------------------
+ * Quiet scrollbars
+ * ------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-ink) 18%, transparent);
+  border-radius: 999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-ink) 32%, transparent);
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+/* Focus — visible but calm */
+:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--accent, #007aff) 60%, transparent);
+  outline-offset: 2px;
+}
+input:focus,
+textarea:focus {
+  outline: none;
+}
