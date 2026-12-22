@@ -5,7 +5,7 @@ import type { Lang } from "../types";
  * translation is a compile error, not a runtime surprise.
  */
 const en = {
-  appName: "Kaar",
+  appName: "دبیر",
   tagline: "Tasks & Todos",
 
   // Views
@@ -104,7 +104,7 @@ export type Dict = typeof en;
 export type StrKey = keyof Dict;
 
 const fa: Dict = {
-  appName: "کار",
+  appName: "دبیر",
   tagline: "کارها و یادآورها",
 
   today: "امروز",

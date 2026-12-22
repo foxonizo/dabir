@@ -1,10 +1,10 @@
-# Kaar — کار
+# دبیر — Dabir
 
 A calm, bilingual (English / فارسی) task manager for Linux. Notion-style
 task details, TickTick-style smart capture, an Apple-inspired interface —
 built with **Tauri v2 + React + TypeScript + Tailwind CSS v4**.
 
-![Kaar](src-tauri/icons/128x128.png)
+![دبیر](src-tauri/icons/128x128.png)
 
 ## Features
 
@@ -57,19 +57,19 @@ After `npm run tauri build`:
 **`.deb` package**
 
 ```bash
-sudo dpkg -i src-tauri/target/release/bundle/deb/Kaar_1.0.0_amd64.deb
+sudo dpkg -i src-tauri/target/release/bundle/deb/دبیر_1.0.0_amd64.deb
 ```
 
-Then launch **Kaar** from your app menu, or:
+Then launch **دبیر** from your app menu, or:
 
 ```bash
-kaar
+dabir
 ```
 
 **Standalone binary** (no installation)
 
 ```bash
-./src-tauri/target/release/kaar
+./src-tauri/target/release/dabir
 ```
 
 ## Storage

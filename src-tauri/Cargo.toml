@@ -1,12 +1,12 @@
 [package]
-name = "kaar"
+name = "dabir"
 version = "1.0.0"
-description = "Kaar — a calm, bilingual task manager"
-authors = ["Kaar"]
+description = "دبیر — a calm, bilingual task manager"
+authors = ["دبیر"]
 edition = "2021"
 
 [lib]
-name = "kaar_lib"
+name = "dabir_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

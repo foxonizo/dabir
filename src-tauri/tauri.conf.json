@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Kaar",
+  "productName": "دبیر",
   "version": "1.0.0",
   "identifier": "app.kaar.desktop",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Kaar — Tasks & Todos",
+        "title": "دبیر — Tasks & Todos",
         "width": 1180,
         "height": 780,
         "minWidth": 900,
